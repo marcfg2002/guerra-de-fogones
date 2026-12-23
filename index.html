@@ -448,6 +448,25 @@ body,button,input{font-family:var(--f-b)}
 .bl9{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}.bl9 span{background:linear-gradient(#ffe0ec,#ffd0e2);border-radius:99px;padding:5px 11px;font-size:13px;color:#8a3a5a}
 </style>
 
+<style>
+/* ===== v31 ===== */
+.toast{top:calc(216px + env(safe-area-inset-top,0px));bottom:auto;width:max-content;max-width:78vw;box-sizing:border-box}
+.ticker{top:auto;bottom:12px;left:12px;transform:translateY(8px);max-width:56%;text-align:left}.ticker.on{transform:none}
+.urg31{position:absolute;left:50%;top:98px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:9px;width:min(68%,320px);box-sizing:border-box;min-height:48px;background:#fff6dc;border:2.5px solid #ffb23f;border-radius:16px;padding:6px 10px;text-align:left;box-shadow:0 4px 12px rgba(90,40,10,.22);animation:urgin .35s cubic-bezier(.3,1.5,.5,1)}
+.urg31[hidden]{display:none}.urg31>span{font-size:25px}.urg31 b{flex:1;min-width:0;font-size:13.5px;line-height:1.15;color:#4a2c1c}.urg31 small{display:block;font-size:11.5px;font-weight:700;color:#8a6a40;margin-top:2px}
+.urg31 em{font-style:normal;font-weight:900;font-size:12px;background:#ff8a3d;color:#fff;border-radius:10px;padding:8px 9px;flex-shrink:0}.urg31.on em{background:#4a2c1c;min-width:34px;text-align:center}
+.ub{display:block;height:8px;border-radius:9px;background:#f0dcb4;margin-top:5px;overflow:hidden}.ub u{display:block;height:100%;background:#5fd068;border-radius:9px;transition:width .3s}
+@keyframes urgin{from{transform:translate(-50%,-14px) scale(.9);opacity:0}}
+.cmb31{position:absolute;right:8px;top:152px;z-index:4;background:linear-gradient(#ff9a4d,#ff5a4e);color:#fff;font-weight:900;font-size:15px;border-radius:14px;padding:5px 9px;text-align:center;line-height:1.1;opacity:0;pointer-events:none;box-shadow:0 3px 8px rgba(150,40,20,.35)}
+.cmb31.on{opacity:1}.cmb31 small{display:block;font-size:11px}.cmb31.hop{animation:hop31 .25s}@keyframes hop31{40%{transform:scale(1.18)}}
+.q31b{position:absolute;left:0;top:196px;z-index:4;width:50px;height:46px;background:#fffaf0;border:0;border-radius:0 16px 16px 0;font-size:21px;line-height:1;box-shadow:0 3px 10px rgba(90,40,10,.2)}
+.q31b small{display:block;font-size:11px;font-weight:900;color:#8a6a40;margin-top:1px}.q31b i{position:absolute;right:-6px;top:-6px;background:#ff3d6e;color:#fff;font:900 12px/20px sans-serif;min-width:20px;border-radius:10px}
+.q31{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;text-align:left}.q31>span{font-size:25px}.q31>div{flex:1;min-width:0}.q31 b{font-size:14.5px}.q31 em{font-style:normal;font-weight:900;font-size:13px;color:#8a6a40}.q31.ok{opacity:.6}.q31 .cb{width:auto;padding:9px 12px;font-size:13px}
+.st31{color:#e89a14;letter-spacing:1px;white-space:nowrap}.got31{font-weight:900;font-size:13px;color:#2e9e48;white-space:nowrap}
+.mich31{background:linear-gradient(#5b3fa0,#7c5cd0);color:#fff;border-radius:18px;padding:14px;text-align:center}.mich31 b{font-size:30px;display:block}.mich31 small{font-size:13px;opacity:.95}
+.idr{display:flex;align-items:center;gap:9px;margin:8px 2px 0;font-weight:800;font-size:13px;color:#8a6a40;min-height:36px}.idr .idl{margin-left:auto}.idr button{background:#e4f1ff;color:#1f5fa8;border:0;border-radius:12px;padding:9px 11px;font-weight:900;font-size:12.5px}
+.cb.no2{filter:grayscale(.8)}#card{max-height:86vh;overflow-y:auto}
+</style>
 <div id="app">
   <header class="topbar">
     <div class="pill" id="cashBox"><span class="coin">€</span><span class="cashv" id="money">0<small id="inc">+0/s</small></span></div>
@@ -981,7 +1000,7 @@ function fitCam(){camBase.pitch=1.0;camBase.d=40;const a=camera.aspect||.6,hw=VI
   zMin=Wz(-20)+hh/Math.sin(camBase.pitch)*.9;zMax=Wz(VH+20)-hh/Math.sin(camBase.pitch)*.95;clampCam()}
 let zMin=-8,zMax=8;const tmpC=new THREE.OrthographicCamera(-6,6,6,-6,.5,300);
 function clampCam(){const xm=Math.max(0,11.5-VIS_W/2);camXT=Math.max(-xm,Math.min(xm,camXT));camZT=zMax<zMin?(zMin+zMax)/2:Math.max(zMin,Math.min(zMax,camZT))}
-function homeCam(){camXT=0;camZT=Wz(470);clampCam()}
+function homeCam(){camXT=0;camZT=Wz(500);clampCam()}
 function resize(){const r=stageEl.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cv.style.width=r.width+'px';cv.style.height=r.height+'px';
   camera.aspect=r.width/r.height;fitCam();renderer.setSize(r.width,r.height,false);stageEl.style.setProperty('--cw',r.width+'px');SC=r.width/VW}
 addEventListener('resize',resize);
@@ -1048,7 +1067,7 @@ function rivalSay(j,txt){if(!S.zones[j]||S.zones[j].own)return;let b=BUB.get(j);
   b.innerHTML=`<i>${ZONES[j].e}</i>${txt}`;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),4200)}
 function syncRivalBubbles(){const cr=cv.getBoundingClientRect(),sr=stageEl.getBoundingClientRect();for(const [j,b] of BUB){if(!b.classList.contains('on'))continue;const g=GEO[j];
   tmpV.set(Wx(g.cx),2.4,Wz((g.y0+g.y1)/2)).project(camera);let x=(tmpV.x+1)/2*cr.width+(cr.left-sr.left),y=(1-tmpV.y)/2*cr.height+(cr.top-sr.top);
-  x=Math.max(90,Math.min(sr.width-90,x));y=Math.max(70,Math.min(sr.height-40,y));b.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`}}
+  x=Math.max(90,Math.min(sr.width-90,x));y=Math.max(205,Math.min(sr.height-40,y));b.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`}}
 
 // ---------- BOOSTS ----------
 const BOOST={turbo:{dur:30,cd:120,t:'🔥 ¡TURBO!',s:'Cocineros x2 durante 30 s'},rush:{dur:20,cd:150,t:'📣 ¡GENTÍO!',s:'Llega el doble de gente a la calle'}};
@@ -1124,7 +1143,7 @@ function renderSheet(force){if(!sheetKind||(pressing&&!force))return;const el=$(
   if(sheetKind==='st'){const d=sheetArg,s=S.st[d],D=DISH[d],zj=stationPos(d).j;
     if(s.lvl>0){const pl=upPlan(d),nm=nextMile(s.lvl),pm=prevMile(s.lvl),fair=fairOf(d,s.lvl)*(1+S.fr),dem=Math.round(Math.min(1,demand(d)*4)*6);
       h=hdr(D.e,`${D.n}<span class="lvl">Nv ${s.lvl}</span>`,zj?'Cocina de tu local '+(zj+1):'Cocina de tu local')+
-      `<div class="mbar"><i style="width:${(s.lvl-pm)/(nm-pm)*100}%"></i><span>⚡ Nv ${nm}: precio x1,8 y más rápido</span></div>
+      `<div class="mbar"><i style="width:${(s.lvl-pm)/(nm-pm)*100}%"></i><span>⚡ Nv ${nm}: precio x1,6 y más rápido</span></div>
        <div class="chips"><div class="chip"><b>${fmtM(fair)} €</b>valor justo</div><div class="chip"><b>${cookOf(d,s.lvl,S).toFixed(1).replace('.',',')} s</b>por plato</div><div class="chip"><b>${'★'.repeat(Math.max(1,Math.round(dem/2)))}</b>demanda</div></div>
        <div class="prow"><span class="pl">Tu precio<br><small style="color:#8a6a40">Barato atrae; caro da más</small></span>${priceRow(d)}</div>
        <div class="uprow"><div class="seg">${[1,10,'max'].map(m=>`<button data-a="mode:${m}" class="${buyMode===m?'on':''}">${m==='max'?'MAX':'x'+m}</button>`).join('')}</div>
@@ -1146,7 +1165,7 @@ function renderSheet(force){if(!sheetKind||(pressing&&!force))return;const el=$(
     h=hdr('🏙️','La calle','Si un rival baja del 25 % de clientes, pierde dinero y cierra')+`<div class="share">${[0,1,2,3].map(j=>{const own=S.zones[j].own,v=sh[j];return v>0.001?`<div style="flex:${v};background:${own?'#ff8a3d':WALLC[j]}">${v>.12?(own?'TÚ ':'')+Math.round(v*100)+'%':''}</div>`:''}).join('')||'<div style="flex:1;background:#bfae8e">Esperando…</div>'}</div><div class="list">`;
     for(let j=1;j<4;j++){const z=S.zones[j],Z=ZONES[j],cost=Z.buy*(1+S.fr*3);
       if(z.own){h+=`<div class="it"><span class="ic">${Z.e}</span><span class="tx"><b>${Z.name} · ¡TUYO!</b><small>Pared fuera y platos nuevos</small></span></div>`;continue}
-      if(!z.open){const left=Math.max(0,180-(Date.now()-z.closedAt)/1000);
+      if(!z.open){const left=Math.max(0,360-(Date.now()-z.closedAt)/1000);
         h+=`<div class="it" style="background:#ffe3df"><span class="ic">${Z.e}</span><span class="tx"><b>${Z.name} · CERRADO</b><small>Reabre en ${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')}</small></span><button class="cb r ${S.money>=cost?'pulse':'no'}" data-a="buy:${j}">COMPRAR<small>${fmtM(cost)} €</small></button></div>`;continue}
       const c0=Z.cash*(1+S.fr*3),hp=Math.max(0,Math.min(1,z.cash/(c0*1.6)));
       h+=`<div class="it"><span class="ic">${Z.e}</span><span class="tx"><b>${Z.name}</b><small>Precios ${z.r>=1?'+':''}${Math.round((z.r-1)*100)}% · ${Math.round(sh[j]*100)}% de clientes</small><div class="hp"><i style="width:${hp*100}%;background:${hp<.25?'#ff5a4e':hp<.5?'#ffb23f':'#5fd068'}"></i></div></span><span style="font-family:var(--f-d);font-size:13px;text-align:right;flex-shrink:0">CAJA<br>${fmtM(z.cash)} €</span></div>`}
@@ -1189,21 +1208,22 @@ function loop(now){const dt=Math.min(.25,(now-last)/1000);last=now;
   if(!document.hidden){acc+=dt;while(acc>=.05){for(const e of R.custs){e.ox=e.x;e.oy=e.y}for(const e of R.chefs){e.ox=e.x;e.oy=e.y}step(S,R,.05);acc-=.05}ALPHA=acc/.05;stepFx(dt);render();
     uiT+=dt;if(uiT>.3){uiT=0;paintTop();paintBoosts();paintMission();renderSheet();if(sheetKind==='st')updCam()}}
   requestAnimationFrame(loop)}
+const offL=()=>((S.x||{}).tal||{}).off||0,offMax=()=>7200*(1+offL()),offEff=()=>.5+.1*offL();
 function catchUp(){const dt=(Date.now()-(S.lastSave||Date.now()))/1000;if(dt<60||!S.incAvg)return;
-  const g=Math.round(S.incAvg*Math.min(dt,7200)*.5);if(g<1)return;S.lastSave=Date.now();
+  const g=Math.round(S.incAvg*Math.min(dt,offMax())*offEff());if(g<1)return;S.lastSave=Date.now();
   const h=Math.floor(dt/3600),m=Math.floor(dt%3600/60);
-  openModal(`<div class="emo">🌙</div><h2>Mientras no estabas…</h2><p>Tu equipo siguió cocinando ${h?h+' h ':''}${m} min${dt>7200?' (máx. 2 h)':''}.</p><div style="text-align:center;font-family:var(--f-d);font-size:38px" class="out2">+${fmtM(g)} €</div><button class="cb" data-m="offOk" data-g="${g}">¡COBRAR!</button>`)}
+  openModal(`<div class="emo">🌙</div><h2>Mientras no estabas…</h2><p>Tu equipo siguió cocinando ${h?h+' h ':''}${m} min${dt>offMax()?` (máx. ${offMax()/3600} h)`:''}.</p><div style="text-align:center;font-family:var(--f-d);font-size:38px" class="out2">+${fmtM(g)} €</div><button class="cb" data-m="offOk" data-g="${g}">¡COBRAR!</button>`)}
 MA.offOk=b=>{const g=+b.dataset.g;S.money+=g;S.earned+=g;closeModal();sfx.unlock();burst(VW/2,VH*.4,30,'💰');save()};
 $('#setBtn').onclick=()=>openSet();
 function openSet(){openModal(`<h2>Ajustes</h2>
   <button class="tog ${S.music?'on':''}" data-m="tMusic"><span>🎵 Música</span><i></i></button>
   <button class="tog ${S.sound?'on':''}" data-m="tSound"><span>🔊 Sonido</span><i></i></button>
   <button class="cb b" data-m="help">CÓMO SE JUEGA</button>
-  <p style="font-size:12px;color:#8a6a40">Versión 30 · Franquicia ${S.fr+1} · ${fmtM(S.earned)} € ganados · ${S.served} clientes</p>
+  <p style="font-size:12px;color:#8a6a40">Versión 31 · Franquicia ${S.fr+1} · ${fmtM(S.earned)} € ganados · ${S.served} clientes</p>
   <button class="lnk" style="color:#d8352a" data-m="wipe">Borrar partida</button>
   <button class="cb" data-m="close">SEGUIR</button>`)}
 MA.tMusic=()=>{S.music=!S.music;music();openSet();save()};MA.tSound=()=>{S.sound=!S.sound;music();openSet();save()};
-MA.wipe=b=>{if(b.dataset.sure){localStorage.removeItem(KEY);S=newState(0);S.seen=1;R=newRuntime(S);hook();dirtyBg=true;closeModal();closeSheet();save();return}b.dataset.sure=1;b.textContent='Toca otra vez para borrarlo todo'};
+MA.wipe=b=>{if(b.dataset.sure){localStorage.removeItem(KEY);S=newState(0);S.seen=1;save();location.reload();return}b.dataset.sure=1;b.textContent='Toca otra vez para borrarlo todo'};
 MA.help=()=>openModal(helpHTML());
 function helpHTML(){return`<div class="emo">🍳🔥</div><h2>Guerra de Fogones</h2><ul>
   <li>🧍 La gente pasea por la calle y elige dónde comer: <b>en tu local o en uno de los 3 rivales</b>.</li>
@@ -1212,7 +1232,9 @@ function helpHTML(){return`<div class="emo">🍳🔥</div><h2>Guerra de Fogones<
   <li>🏷️ Barato atrae gente; caro da más dinero, pero si te pasas pierdes fama.</li>
   <li>📉 Si un rival se queda sin caja, <b>cierra</b>. Cómpralo en 🏙️ Calle y tu restaurante crece.</li>
   <li>🔥 Turbo y 📣 gentío gratis cada pocos minutos. Toca las 💰 del suelo.</li>
-  <li>🌙 Tu equipo sigue ganando aunque cierres el juego (hasta 2 h).</li></ul>
+  <li>🌙 Tu equipo sigue ganando aunque cierres el juego (hasta 2 h, o más con 🌟 estrellas Michelin).</li>
+  <li>⚡ Sirve rápido sin fallar y sube la <b>racha</b>: hasta +50 % en cada venta.</li>
+  <li>📋 Cumple los <b>encargos de hoy</b> y acepta <b>pedidos urgentes</b>.</li></ul>
   <button class="cb" data-m="close">¡A COCINAR!</button>`}
 
 S.up=S.up||{};S.bought=S.bought||[];resize();homeCam();camX=camXT;camZ=camZT;catchUp();paintTop();paintMission();requestAnimationFrame(loop);
@@ -2595,6 +2617,124 @@ function interview(J){closeSheet();story(J[1]+' Entrevista: '+J[2],[{e:'🧑‍�
    else withRes('📩','No te han cogido',()=>{hap(-6);return pk(['«Ya te llamaremos». No te llamarán.','Contratan al sobrino del jefe.','Te confunden con el repartidor y te firman un albarán.'])});save()})}
 // ---------- en Mi día: lo que tu vida da al restaurante ----------
 const _s8=stats8;stats8=function(){const L=V9();let h=_s8();const j=L.job,e=L.edu;h=`<div class="bl9"><span>🎂 <b>${L.age} años</b></span><span>${j?J9(j.id)[1]+' <b>'+gtxt(J9(j.id)[5][j.r][0])+'</b>':L.retired?'👴 <b>Jubilado/a</b>':'💼 <b>Sin trabajo</b>'}</span><span>${e.cur?'🎒 <b>Estudiando</b>':e.deg.length?'🎓 <b>'+e.deg.length+' carrera'+(e.deg.length>1?'s':'')+'</b>':'🎒 <b>Bachillerato</b>'}</span></div>`+h;return h};
+
+// ================= v31: el restaurante manda =================
+// maestría de platos, racha de servicio, decoración 3D, encargos, pedidos urgentes, encargado, estrellas Michelin, día y noche
+const hoy31=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function X(){const x=S.x=S.x||{};if(!x.srv){x.srv={};x.dec={};x.tal={};x.mich=(S.fr||0)*3;x.combo=0;x.best=0;x.ct={};x.mgr=0;x.mgrOn=1;x.streak=0}return x}
+X();
+const cnt=(k,n=1)=>{const c=X().ct;c[k]=(c[k]||0)+n};
+const tal=k=>X().tal[k]||0;
+// ---------- maestría: cuanto más sirves un plato, mejor te sale ----------
+const MAES=[50,250,1000,4000,15000];
+const maes=d=>MAES.filter(n=>(X().srv[d]||0)>=n).length;
+const maesTotal=()=>Object.keys(DISH).reduce((a,d)=>a+maes(d),0);
+const comboCap=()=>50+tal('cb')*10;
+const comboMul=()=>1+Math.min(comboCap(),X().combo)/100;
+let srvT=[];
+serve=(function(prev){return function(S0,R1,c){if(S0!==S)return prev(S0,R1,c);const x=X(),d=c.dish,m0=maes(d);
+  if(c.wait<12)x.combo++;else if(c.wait>20)x.combo=0;
+  if(x.combo>x.best)x.best=x.combo;if(x.combo>(x.ct.combo||0))x.ct.combo=x.combo;
+  if([25,50,100,200,500].includes(x.combo)){bigText('🔥 ¡RACHA x'+x.combo+'!','+'+Math.round((comboMul()-1)*100)+' % en cada venta');sfx.boost()}
+  S.it=S.it||{pm:1,sp:1,ck:1};const k=S.it.pm;S.it.pm=k*comboMul()*(1+.2*m0);try{prev(S0,R1,c)}finally{S.it.pm=k}
+  x.srv[d]=(x.srv[d]||0)+1;cnt('srv');srvT.push(R.t);if(srvT.length>60)srvT.shift();if(urg&&urg.on)urg.n++;
+  const m1=maes(d);if(m1>m0){bigText(`${DISH[d].e} ¡MAESTRÍA ${'★'.repeat(m1)}!`,`${DISH[d].n} vale un ${m1*20} % más para siempre`);sfx.big();const p=stationPos(d);burst(p.x,p.y,26,'⭐')}}})(serve);
+hook=(function(prev){return function(){prev();const f=R.onAngry;R.onAngry=()=>{f();if(X().combo>=10)toast('💔 Racha perdida: un cliente se ha ido enfadado',2200);X().combo=0}}})(hook);hook();
+// ---------- estrellas Michelin: mejoras para siempre ----------
+const TAL=[['pm','🧂','Sazón secreta','+10 % de ganancias',10],['sp','🗣️','Boca a boca','+6 % de clientes',5],['ck','🔪','Manos rápidas','+6 % de velocidad de cocina',5],
+ ['cb','🔥','Sangre fría','La racha puede subir 10 puntos más',5],['off','🌙','Turno de noche','Con el juego cerrado: +2 h y +10 % de ingresos',4],['ini','💼','Capital inicial','Empiezas cada franquicia con más dinero',4]];
+const michGain=()=>1+Math.floor(S.fame/100)+Math.floor(maesTotal()/5)+S.fr;
+// ---------- decoración: se ve en tu local ----------
+const DEC=[
+ ['pla','🪴','Planta gigante','+5 % clientes',1.5e3,'sp',.05],['alf','🟥','Alfombra roja','+5 % clientes',5e3,'sp',.05],['pec','🐠','Acuario','+6 % ganancias',1.5e4,'pm',.06],
+ ['gra','📻','Gramola','+6 % velocidad de cocina',5e4,'ck',.06],['luz','🏮','Farolillos','+8 % clientes',1.5e5,'sp',.08],['neo','💡','Neón «ABIERTO»','+8 % clientes',5e5,'sp',.08],
+ ['cro','🗿','Croqueta de oro','+12 % ganancias',1.5e6,'pm',.12],['dis','🪩','Bola de discoteca','+12 % velocidad de cocina',5e6,'ck',.12],['fue','⛲','Fuente en la acera','+15 % clientes',1.5e7,'sp',.15],['tro','🏆','Trofeo de la calle','+20 % ganancias',5e7,'pm',.2]];
+const decCost=a=>Math.round(a[4]*(1+S.fr*3));
+applyItems=(function(prev){return function(){prev();const x=X();for(const a of DEC)if(x.dec[a[0]])S.it[a[5]]*=1+a[6];S.it.pm*=1+.1*tal('pm');S.it.sp*=1+.06*tal('sp');S.it.ck*=1+.06*tal('ck')}})(applyItems);applyItems();
+const spin31=[];
+buildStatic=(function(prev){return function(){halos.length=0;prev();spin31.length=0;const A=o=>{staticG.add(o);return o},x=X().dec,g=GEO[0],P=(a,b)=>[Wx(a),Wz(b)];let q;
+  if(x.pla){q=P(161,350);A(mesh(G.cyl,'#c8643c',q[0],.3,q[1],.34,.6,.34));for(let k=0;k<9;k++){const l=mesh(G.sph,k%2?'#3f9e4d':'#56b85e',q[0]+Math.sin(k*2.4)*.32,.85+k*.12,q[1]+Math.cos(k*2.4)*.3,.3,.1,.17);l.rotation.y=k*2.4;l.rotation.z=.5;A(l)}}
+  if(x.alf){const a=mesh(G.box,'#c8323c',Wx(210),.055,Wz(349),1.15,.02,1.7);a.castShadow=false;A(a);[-.5,.5].forEach(o=>{const b=mesh(G.box,'#ffd84d',Wx(210)+o,.066,Wz(349),.06,.02,1.7);b.castShadow=false;A(b)})}
+  if(x.pec){q=P(159,408);A(mesh(G.box,'#5b4636',q[0],.3,q[1],.5,.6,1.5));const w=mesh(G.box,mat('#4fc3f7',.55),q[0],.95,q[1],.46,.7,1.42);w.castShadow=false;A(w);['#ff8a3d','#ffd84d','#ff5a8a'].forEach((c,i)=>{const f=mesh(G.sph,c,q[0],.8+i*.16,q[1],.07,.08,.14);A(f);spin31.push(t=>{f.position.z=q[1]+Math.sin(t*(.7+i*.3)+i*2)*.5})})}
+  if(x.gra){q=P(262,408);A(mesh(G.box,'#a83244',q[0],.55,q[1],.5,1.1,.9));A(mesh(G.cyl,'#ffd84d',q[0],1.1,q[1],.26,.3,.45));const l=mesh(G.box,new THREE.MeshBasicMaterial({color:0x7cf2ff}),q[0]-.26,.7,q[1],.03,.4,.6);A(l);spin31.push(t=>l.material.color.setHSL((t*.15)%1,.8,.6))}
+  if(x.luz)for(const sx of[153,267])for(let k=0;k<6;k++){const f=mesh(G.sph,k%2?'#ff7043':'#ffca4f',Wx(sx),1.15-Math.abs(((k%3)-1))*-.12,Wz(345+k*34),.16,.19,.16);f.castShadow=false;A(f)}
+  if(x.neo){const s=new THREE.Mesh(G.plane,new THREE.MeshBasicMaterial({map:labelTex('ABIERTO','#2a1238','#ff6ad5',320,96,60),transparent:true}));s.scale.set(2.5,.75,1);s.rotation.x=-.6;s.position.set(Wx(210),1.1,Wz(646));A(s);spin31.push(t=>{s.material.opacity=Math.sin(t*9)>.97?.45:1})}
+  if(x.cro){q=P(259,350);A(mesh(G.box,'#efe6d6',q[0],.25,q[1],.7,.5,.7));const c=mesh(G.sph,'#f0b429',q[0],.95,q[1],.3,.5,.3);c.rotation.z=.35;A(c);spin31.push(t=>{c.rotation.y=t*.8})}
+  if(x.dis){A(mesh(G.cyl,'#6e625a',Wx(210),1.9,Wz(528),.03,.7,.03));const b=mesh(new THREE.IcosahedronGeometry(.36,1),new THREE.MeshPhongMaterial({color:0xdfe9ff,shininess:120,flatShading:true}),Wx(210),1.45,Wz(528),1);A(b);spin31.push(t=>{b.rotation.y=t*1.5})}
+  if(x.fue){q=P(118,306);A(mesh(G.cyl,'#c9cdd6',q[0],.18,q[1],.75,.36,.75));A(mesh(G.cyl,'#59c2ef',q[0],.34,q[1],.64,.08,.64));A(mesh(G.cyl,'#c9cdd6',q[0],.6,q[1],.12,.8,.12));const w=mesh(G.sph,mat('#a9e4ff',.8),q[0],1.1,q[1],.3,.2,.3);A(w);spin31.push(t=>{const k=1+Math.sin(t*6)*.15;w.scale.set(.3*k,.22/k,.3*k)})}
+  if(x.tro){q=P(262,470);A(mesh(G.box,'#4a3a30',q[0],.25,q[1],.6,.5,.6));A(mesh(G.cyl,'#ffc93c',q[0],.7,q[1],.1,.5,.1));A(mesh(G.sph,'#ffc93c',q[0],1.15,q[1],.34,.36,.34))}
+}})(buildStatic);dirtyBg=true;
+// ---------- día y noche ----------
+const halos=[],hemi31=scene.children.find(o=>o.isHemisphereLight),haloM=new THREE.MeshBasicMaterial({color:0xffdf8a,transparent:true,opacity:0,depthWrite:false});
+lamp7=(function(prev){return function(A,x,z){prev(A,x,z);const h=new THREE.Mesh(G.circ,haloM);h.rotation.x=-Math.PI/2;h.scale.set(1.7,1.7,1);h.position.set(x,.13,z);A(h);halos.push(h)}})(lamp7);
+const SKY=[[0,'#fff1dc',.62,.8,'#86cf63'],[.55,'#fff4e4',.62,.8,'#86cf63'],[.7,'#ff9a5c',.5,.7,'#8fb858'],[.8,'#8fa6ff',.4,.34,'#4f8660'],[.94,'#8fa6ff',.4,.34,'#4f8660'],[1,'#fff1dc',.62,.8,'#86cf63']].map(a=>[a[0],new THREE.Color(a[1]),a[2],a[3],lin(a[4])]);
+let skyK=-1;function sky31(){const t=S.noche===false?.3:cl((LF().dayT||0)/150,0,1);if(Math.abs(t-skyK)<.002)return;skyK=t;let i=0;while(i<SKY.length-2&&t>SKY[i+1][0])i++;const a=SKY[i],b=SKY[i+1],k=(t-a[0])/(b[0]-a[0]);
+  sun.color.copy(a[1]).lerp(b[1],k);hemi31.intensity=a[2]+(b[2]-a[2])*k;sun.intensity=a[3]+(b[3]-a[3])*k;scene.background.copy(a[4]).lerp(b[4],k);const n=cl((.62-hemi31.intensity)/.22,0,1);haloM.opacity=n*.42;const lm=mat('#fff3c4');lm.emissive=lm.emissive||new THREE.Color();lm.emissive.setRGB(n,n*.8,n*.4)}
+let ecoN=0;render=(function(prev){return function(){if(S.eco&&(ecoN^=1))return;sky31();const t=performance.now()/1000;for(const f of spin31)f(t);prev()}})(render);
+function eco31(){renderer.setPixelRatio(S.eco?1:Math.min(2,devicePixelRatio||1));renderer.shadowMap.enabled=!S.eco;sun.castShadow=!S.eco;resize()}if(S.eco)eco31();
+// ---------- precio recomendado ----------
+// busca el precio que deja más dinero en TODA la carta (bajar uno le quita ventas a los demás)
+function ideal(d){const s=S.st[d],r0=s.r,md=myDishes(S);let br=r0,bv=-1;const cola=R.orders.filter(o=>o.state==='new').length>R.chefs.length;
+  for(let r=.7;r<=1.31;r+=.05){s.r=Math.round(r*100)/100;let v=0,n=0;for(const x of md){const q=demand(x);n+=q;v+=q*fairOf(x,S.st[x].lvl)*S.st[x].r*(S.st[x].r<=1.05?1.12:1)}if(cola)v/=Math.sqrt(n);if(v>bv*1.002){bv=v;br=s.r}}s.r=r0;return br}
+function idealAll(){const md=myDishes(S);for(let k=0;k<3;k++)md.forEach(d=>S.st[d].r=ideal(d))}
+// ---------- encargos de hoy ----------
+const QS=[['srv','🍽️',n=>`Sirve ${n} platos`,()=>Math.max(60,Math.round(rate31()*8))],['lv','⬆️',n=>`Sube ${n} niveles de cocina`,()=>40],['bag','💰',n=>`Recoge ${n} bolsas de dinero`,()=>4],['boost','🔥',n=>`Usa el turbo o el gentío ${n} veces`,()=>4],['urg','🚐',n=>`Completa ${n} pedidos urgentes`,()=>2],['combo','⚡',n=>`Consigue una racha de ${n}`,()=>40]];
+const rate31=()=>{const r=srvT.filter(t=>R.t-t<60);return Math.max(6,r.length*60/Math.max(20,Math.min(60,R.t)))};
+function quests(){const x=X();if(x.qd===hoy31())return x.q;const y=new Date();y.setDate(y.getDate()-1);const ay=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+  if(x.last&&x.last!==ay&&x.last!==hoy31())x.streak=0;x.qd=hoy31();x.ct={};x.qall=0;x.q=[...QS.keys()].sort(()=>Math.random()-.5).slice(0,3).map(i=>({i,n:QS[i][3](),c:0}));return x.q}
+const qp=q=>Math.min(q.n,X().ct[QS[q.i][0]]||0);
+function questModal(){const x=X(),L=quests();openModal(`<h2>📋 Encargos de hoy</h2>${L.map((q,k)=>{const Q=QS[q.i],p=qp(q),ok=p>=q.n;return`<div class="q31 ${q.c?'ok':''}"><span>${Q[1]}</span><div><b>${Q[2](q.n)}</b><div class="hp"><i style="width:${p/q.n*100}%;background:#5fd068"></i></div></div>${q.c?'<em>✅</em>':ok?`<button class="cb" data-m="qc" data-i="${k}">COBRAR</button>`:`<em>${p}/${q.n}</em>`}</div>`}).join('')}
+  <p class="note">Cada encargo: 🎁 1 caja y ${fmtM(ECO(60))} €. Los tres: 🎁 2 cajas más.<br>Racha: 🔥 ${x.streak} ${x.streak===1?'día':'días'}. Cada 7 días, 🎁 5 cajas.</p><button class="cb b" data-m="close">SEGUIR</button>`)}
+MA.qc=b=>{const x=X(),q=x.q[+b.dataset.i];if(!q||q.c||qp(q)<q.n)return;q.c=1;gain(ECO(60));giveBox('Encargo cumplido');if(x.q.every(z=>z.c)&&!x.qall){x.qall=1;x.last=hoy31();x.streak++;giveBox('¡Los tres encargos de hoy!',2);if(x.streak%7===0)giveBox('¡7 días seguidos!',5)}save();questModal();paint31()};
+act=(function(prev){return function(a){const p=a.split(':'),l0=p[0]==='up'?S.st[p[1]].lvl:0,x=X();
+  if(p[0]==='mtab'){mtab=p[1];scr31=0;sfx.tap();renderSheet(true);return true}
+  if(p[0]==='dec'){const d=DEC.find(z=>z[0]===p[1]),c=d&&decCost(d);if(!d||x.dec[d[0]]||S.money<c){sfx.bad();return false}S.money-=c;x.dec[d[0]]=1;applyItems();dirtyBg=true;closeSheet();homeCam();sfx.big();bigText(d[1]+' ¡'+d[2].toUpperCase()+'!',d[3]+' en tu local');burst(VW/2,STREET+90,26,d[1]);save();return true}
+  if(p[0]==='tal'){const t=TAL.find(z=>z[0]===p[1]),l=t&&tal(t[0]);if(!t||l>=t[4]||x.mich<l+1){sfx.bad();return false}x.mich-=l+1;x.tal[t[0]]=l+1;applyItems();sfx.unlock();save();return true}
+  if(p[0]==='mgr'){if(x.mgr){x.mgrOn=x.mgrOn?0:1;sfx.tap();return true}const c=mgrCost();if(S.money<c){sfx.bad();return false}S.money-=c;x.mgr=1;x.mgrOn=1;sfx.unlock();bigText('🧑‍💼 ¡ENCARGADO!','Mejora tus cocinas solo');save();return true}
+  if(p[0]==='ideal'){if(p[1]==='all')idealAll();else S.st[p[1]].r=ideal(p[1]);S.flags.priced=1;sfx.up(6);return true}
+  const r=prev(a);if(p[0]==='up'&&S.st[p[1]]&&S.st[p[1]].lvl>l0)cnt('lv',S.st[p[1]].lvl-l0);return r}})(act);
+useBoost=(function(prev){return function(k){const c=S.cd[k];prev(k);if(S.cd[k]!==c)cnt('boost')}})(useBoost);
+tapAt=(function(prev){return function(e){const n=R.bags.filter(b=>b.t<90).length;prev(e);if(R.bags.filter(b=>b.t<90).length<n)cnt('bag')}})(tapAt);
+// ---------- encargado: mejora solo ----------
+const mgrCost=()=>Math.round(2e4*(1+S.fr*3));
+setInterval(()=>{const x=X();if(document.hidden||!x.mgr||!x.mgrOn||pressing)return;let b=null;for(const d of myDishes(S)){const c=upCost(d,S.st[d].lvl);if(c<=S.money*.25&&(!b||c<b[1]))b=[d,c]}if(b){S.money-=b[1];const l=S.st[b[0]].lvl++;cnt('lv');if(MS.includes(l+1)){const p=stationPos(b[0]);burst(p.x,p.y,18,DISH[b[0]].e)}}},1500);
+// ---------- pedidos urgentes ----------
+const URG=[['🚐','Autobús de jubilados'],['💒','Boda improvisada'],['⚽','Equipo de fútbol hambriento'],['🎬','Rodaje en la calle'],['🎄','Cena de empresa'],['🚒','Turno de bomberos'],['🎓','Fiesta de graduación']];
+let urg=null,urgT=70;const uEl=document.createElement('button');uEl.className='urg31';uEl.hidden=true;stageEl.appendChild(uEl);uEl.addEventListener('pointerdown',e=>e.stopPropagation());
+uEl.onclick=()=>{if(!urg||urg.on)return;urg.on=1;urg.t=60;urg.n=0;R.rush=Math.max(R.rush||0,25);sfx.boost();paintUrg()};
+function paintUrg(){uEl.hidden=!urg;if(!urg)return;const h=urg.on?`<span>${urg.e}</span><b>${urg.n}/${urg.goal} platos<i class="ub"><u style="width:${Math.min(100,urg.n/urg.goal*100)}%"></u></i></b><em>${Math.ceil(urg.t)} s</em>`:`<span>${urg.e}</span><b>${urg.nm}<small>${urg.goal} platos · +${fmtM(urg.rw)} €</small></b><em>ACEPTAR</em>`;if(uEl._h!==h){uEl.innerHTML=h;uEl._h=h}uEl.classList.toggle('on',!!urg.on)}
+setInterval(()=>{if(document.hidden)return;const quiet=$('#modal').hidden&&!dlgOn&&!sheetKind;if(!urg){if(quiet&&S.served>25)urgT-=.5;if(urgT<=0){urgT=150+Math.random()*120;const u=pk(URG);urg={e:u[0],nm:u[1],goal:Math.max(6,Math.round(rate31()*1.15)),rw:ECO(50),t:20};sfx.open()}}
+  else{urg.t-=.5;if(urg.on&&urg.n>=urg.goal){const u=urg;urg=null;gain(u.rw);S.fame=Math.min(400,S.fame+5);cnt('urg');sfx.big();bigText(u.e+' ¡PEDIDO COMPLETADO!','+'+fmtM(u.rw)+' € · +5 de fama');burst(VW/2,VH*.6,28,'🎉');save()}else if(urg.t<=0){if(urg.on)toast(`${urg.e} No ha dado tiempo: ${urg.n} de ${urg.goal}. ¡A la próxima!`);urg=null}}paintUrg()},500);
+// ---------- pestañas en Mejoras ----------
+let mtab='up',scr31=0,last31='';
+renderSheet=(function(prev){return function(force){if(sheetKind==='mejoras'){if(pressing&&!force)return;if(!force&&performance.now()-lastScrollT<900)return;const el=$('#sheet'),ol=el.querySelector('.list'),x=X();el.classList.remove('tall');
+    if(ol&&ol.dataset.m31===mtab)scr31=ol.scrollTop;let sub='',h='';
+    if(mtab==='up'){const L=UPGS().slice(0,12);sub='Inversiones permanentes para tu restaurante';h=`<div class="it"><span class="ic">🧑‍💼</span><span class="tx"><b>Encargado</b><small>${x.mgr?(x.mgrOn?'Trabajando: mejora tus cocinas solo':'De descanso'):'Mejora tus cocinas solo, sin gastar más del 25 % de tu dinero'}</small></span>${x.mgr?`<button class="cb ${x.mgrOn?'':'no2'}" data-a="mgr">${x.mgrOn?'ACTIVO':'PARADO'}</button>`:`<button class="cb ${S.money>=mgrCost()?'':'no'}" data-a="mgr">CONTRATAR<small>${fmtM(mgrCost())} €</small></button>`}</div>`+
+      (L.length?L.map(u=>`<div class="it upg"><span class="ic">${u.ic}</span><span class="tx"><b>${u.n}</b><small>${u.s}</small></span><button class="cb ${S.money>=u.cost?'':'no'}" data-a="upg:${u.id}">COMPRAR<small>${fmtM(u.cost)} €</small></button></div>`).join(''):'<p class="note" style="text-align:center">¡Lo tienes todo! Desbloquea platos para ver más.</p>')}
+    if(mtab==='dec'){sub='Se ve en tu local y atrae a más gente';h=DEC.map(a=>`<div class="it"><span class="ic">${a[1]}</span><span class="tx"><b>${a[2]}</b><small>${a[3]}</small></span>${x.dec[a[0]]?'<span class="got31">✅ Puesto</span>':`<button class="cb ${S.money>=decCost(a)?'':'no'}" data-a="dec:${a[0]}">PONER<small>${fmtM(decCost(a))} €</small></button>`}</div>`).join('')}
+    if(mtab==='mae'){sub='Sirve mucho un plato y valdrá más para siempre';h=Object.keys(DISH).map(d=>{const n=x.srv[d]||0,m=maes(d),nx=MAES[m],pv=m?MAES[m-1]:0;return`<div class="it ${S.st[d].lvl||n?'':'lockit'}"><span class="ic">${DISH[d].e}</span><span class="tx"><b>${DISH[d].n} <span class="st31">${'★'.repeat(m)}${'☆'.repeat(5-m)}</span></b><div class="hp"><i style="width:${nx?(n-pv)/(nx-pv)*100:100}%;background:#ffb23f"></i></div><small>${nx?`${fmtM(n)} de ${fmtM(nx)} servidos`:'¡Plato legendario!'}${m?` · +${m*20} % de precio`:''}</small></span></div>`}).join('')}
+    if(mtab==='tal'){sub='Se conservan en todas tus franquicias';h=`<div class="mich31"><b>🌟 ${x.mich}</b><small>${ownedZones(S).length===4?`Si abres franquicia ahora: +${michGain()} 🌟`:`Consigue toda la calle y abre franquicia para ganar más. Ahora serían +${michGain()} 🌟`}</small></div>`+TAL.map(t=>{const l=tal(t[0]),mx=l>=t[4];return`<div class="it"><span class="ic">${t[1]}</span><span class="tx"><b>${t[2]} · ${l}/${t[4]}</b><small>${t[3]}</small></span>${mx?'<span class="got31">👑 MÁX</span>':`<button class="cb ${x.mich>=l+1?'o':'no'}" data-a="tal:${t[0]}">SUBIR<small>${l+1} 🌟</small></button>`}</div>`}).join('')}
+    const full=hdr('🔨','Mejoras',sub)+`<div class="vtabs">${[['up','🔨 Local'],['dec','🎨 Decoración'],['mae','★ Maestría'],['tal','🌟 Michelin']].map(([k,n])=>`<button data-a="mtab:${k}" class="${mtab===k?'on':''}">${n}</button>`).join('')}</div><div class="list" data-m31="${mtab}">${h}</div>`;
+    if(full!==last31||!ol||ol.dataset.m31!==mtab){el.innerHTML=full;last31=full;const l=el.querySelector('.list');l.scrollTop=scr31}return}
+  prev(force);const el=$('#sheet');
+  if(sheetKind==='precios'){const l=el.querySelector('.list');if(l&&!l.querySelector('.idl'))l.insertAdjacentHTML('afterbegin',`<button class="cb b idl" data-a="ideal:all">🎯 PONER PRECIOS RECOMENDADOS</button>`)}
+  if(sheetKind==='st'&&S.st[sheetArg].lvl>0){const pr=el.querySelector('.prow'),d=sheetArg;if(pr&&!el.querySelector('.idl')){const m=maes(d),r=ideal(d),n=X().srv[d]||0;pr.insertAdjacentHTML('afterend',`<div class="idr"><span class="st31">${'★'.repeat(m)}${'☆'.repeat(5-m)}</span><small>${MAES[m]?`${fmtM(n)}/${fmtM(MAES[m])} servidos`:'¡Legendario!'}</small>${Math.abs(r-S.st[d].r)>.01?`<button class="idl" data-a="ideal:${d}">🎯 Recomendado: ${fmtM(fairOf(d,S.st[d].lvl)*r*(1+S.fr))} €</button>`:'<small class="idl">🎯 Precio recomendado</small>'}</div>`)}}}})(renderSheet);
+// ---------- franquicia: conserva ajustes, maestría y estrellas ----------
+MA.franOk=(function(prev){return function(b){const P=S,g=michGain();prev(b);if(S===P)return;for(const k of['gemKey','pace','eco','noche'])if(P[k]!==undefined)S[k]=P[k];
+  S.x=Object.assign({},P.x,{dec:{},combo:0,mich:P.x.mich+g});const l=S.x.tal.ini||0;if(l)S.money+=300*Math.pow(8,l);urg=null;applyItems();hook();dirtyBg=true;save();setTimeout(()=>toast(`🌟 +${g} estrellas Michelin. Gástalas en Mejoras.`,4200),2600)}})(MA.franOk);
+act=(function(prev){return function(a){const r=prev(a);if(a.split(':')[0]==='fran'){const k=document.querySelector('#card .keep');if(k)k.insertAdjacentHTML('beforeend',`<span>🌟 +${michGain()} estrellas Michelin para mejoras permanentes</span><span>★ La maestría de tus platos</span>`)}return r}})(act);
+// ---------- HUD: racha y encargos ----------
+const cEl=document.createElement('div');cEl.className='cmb31';stageEl.appendChild(cEl);
+const qEl=document.createElement('button');qEl.className='q31b';qEl.innerHTML='📋';qEl.setAttribute('aria-label','Encargos de hoy');stageEl.appendChild(qEl);qEl.addEventListener('pointerdown',e=>e.stopPropagation());qEl.onclick=()=>{sfx.tap();questModal()};
+function paint31(){const x=X(),L=quests();const n=L.filter(q=>!q.c&&qp(q)>=q.n).length,t=n?`📋<i>${n}</i>`:`📋<small>${L.filter(q=>q.c).length}/3</small>`;if(qEl._h!==t){qEl.innerHTML=t;qEl._h=t}
+  const c=x.combo>=5?`🔥 x${x.combo}<small>+${Math.round((comboMul()-1)*100)} %</small>`:'';if(cEl._h!==c){cEl.innerHTML=c;cEl._h=c;cEl.classList.toggle('on',!!c);cEl.classList.remove('hop');void cEl.offsetWidth;cEl.classList.add('hop')}}
+setInterval(()=>{if(!document.hidden)paint31()},400);
+// ---------- ajustes: ahorro de batería, noche y copia de seguridad ----------
+openSet=(function(prev){return function(){prev();const w=document.querySelector('#card [data-m="wipe"]');if(!w)return;w.insertAdjacentHTML('beforebegin',`<button class="tog ${S.noche===false?'':'on'}" data-m="noche31"><span>🌙 Día y noche</span><i></i></button><button class="tog ${S.eco?'on':''}" data-m="eco31"><span>🔋 Ahorro de batería</span><i></i></button><button class="cb b" data-m="bk31">💾 COPIA DE SEGURIDAD</button>`)}})(openSet);
+MA.noche31=()=>{S.noche=S.noche===false;skyK=-1;save();openSet()};MA.eco31=()=>{S.eco=!S.eco;eco31();save();openSet()};
+MA.bk31=()=>openModal(`<h2>💾 Copia de seguridad</h2><p style="font-size:14px">Cópiala y guárdala en Notas. Si cambias de móvil o se borra el juego, pégala aquí para recuperar tu partida.</p><button class="cb" data-m="bkc">COPIAR MI PARTIDA</button><textarea id="bk31" class="lkin" rows="4" placeholder="Pega aquí una copia: FOGONES1:…" style="width:100%;box-sizing:border-box;font-size:16px"></textarea><button class="cb o" data-m="bkr">RESTAURAR</button><button class="lnk" data-m="close">Cerrar</button>`);
+MA.bkc=()=>{const o=Object.assign({},S);delete o.gemKey;const t='FOGONES1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));const a=$('#bk31');a.value=t;const old=()=>{a.select();try{document.execCommand('copy');toast('Copiado ✅ Guárdalo en Notas')}catch(e){toast('Copia el texto a mano')}};if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copiado ✅ Guárdalo en Notas'),old);else old()};
+MA.bkr=()=>{try{const m=/FOGONES1:([A-Za-z0-9+/=]+)/.exec($('#bk31').value),o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(o.v!==1||!o.st||!o.zones||typeof o.money!=='number')throw 0;o.gemKey=S.gemKey;S=o;save();location.reload()}catch(e){toast('Ese texto no es una copia válida')}};
 
 </script>
 <script>
