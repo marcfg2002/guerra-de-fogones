@@ -1270,7 +1270,7 @@ function openSet(){openModal(`<h2>Ajustes</h2>
   <button class="lnk" style="color:#d8352a" data-m="wipe">Borrar partida</button>
   <button class="cb" data-m="close">SEGUIR</button>`)}
 MA.tMusic=()=>{S.music=!S.music;music();openSet();save()};MA.tSound=()=>{S.sound=!S.sound;music();openSet();save()};
-MA.wipe=b=>{if(b.dataset.sure){localStorage.removeItem(KEY);S=newState(0);S.seen=1;save();location.reload();return}b.dataset.sure=1;b.textContent='Toca otra vez para borrarlo todo'};
+MA.wipe=b=>{if(b.dataset.sure){localStorage.removeItem(KEY);S=newState(0);S.life=L0();S.seen=1;save();location.reload();return}b.dataset.sure=1;b.textContent='Toca otra vez para borrarlo todo'};
 MA.help=()=>openModal(helpHTML());
 function helpHTML(){return`<div class="emo">🍳🔥</div><h2>Guerra de Fogones</h2><ul>
   <li>🧍 La gente pasea por la calle y elige dónde comer: <b>en tu local o en uno de los 3 rivales</b>.</li>
